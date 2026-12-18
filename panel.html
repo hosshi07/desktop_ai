@@ -1,0 +1,29 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>しなの ｜ Desktop AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f4;color:#233e3a;font:14px/1.65 "Yu Gothic UI",sans-serif;display:flex;flex-direction:column;height:100vh}
+header,footer{padding:18px 21px;background:white}header{border-bottom:1px solid #e0e8e5}footer{border-top:1px solid #e0e8e5}
+.row{display:flex;align-items:center;gap:9px}strong{font-size:20px;letter-spacing:2px}small,#status{color:#57736e;font-size:12px}#status{overflow-wrap:anywhere;max-height:65px;overflow:auto;margin-bottom:9px}
+button,select,textarea{font:inherit;border:1px solid #d6e1dd;border-radius:11px;color:inherit;background:white;padding:8px 12px;cursor:pointer}
+button:hover{background:#eaf3f0}button:disabled{opacity:.5;cursor:default}
+.primary{color:white;background:#206c5e;border-color:#206c5e}.primary:hover{background:#185348}
+#log{flex:1;overflow:auto;padding:22px}article{background:white;padding:13px 16px;margin:0 0 16px;width:fit-content;max-width:91%;border-radius:4px 17px 17px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 2px 5px #25483d09}
+.user{margin-left:auto;background:#d9efe5;border-radius:17px 4px 17px 17px}
+textarea{width:100%;resize:none;cursor:text;padding:10px}textarea:focus,select:focus{outline:2px solid #60a192}
+select{width:100%;min-width:0}label{display:block;margin:20px 0 7px;font-weight:600}input{accent-color:#206c5e;vertical-align:middle}
+#prefs{padding:0 23px 24px;overflow:auto;flex:1}#prefs:not([hidden])~*{display:none}
+#symbol{background:#f4e7d6;color:#aa6749;font-size:24px;border-radius:50%;width:43px;text-align:center}
+</style>
+<header class="row"><span id="symbol">✿</span><div style="flex:1"><strong>しなの</strong><br><small id="current">Ollama に接続中…</small></div><button id="toggle">設定</button></header>
+<section id="prefs" hidden>
+<label for="model">Ollama モデル</label><div class="row"><select id="model"></select><button id="refresh" style="flex:none">再取得</button></div>
+<label for="persona">話し方と性格</label><textarea id="persona" rows="3"></textarea>
+<label><input type="checkbox" id="roam"> デスクトップを歩き回る</label>
+<label><input type="checkbox" id="tts"> VOICEVOX で読み上げる</label>
+<select id="voice" aria-label="話者"></select>
+<div class="row">速度 <input type="range" id="speed" min=".7" max="1.5" step=".05"><button id="test">試聴</button></div>
+<p id="note"></p><small>設定はこのPCに自動保存します。×でトレイに格納します。</small>
+<p><button id="quit">アプリを終了</button></p></section>
+<main id="log"><article>こんにちは、しなのです。<br>今日はどんなお話をしようか？</article></main>
+<footer><div id="status">アバターを準備中…</div><textarea id="input" rows="2" placeholder="メッセージを入力…" maxlength="4000"></textarea>
+<div class="row"><button id="mic">音声入力</button><button id="stop">読上げ停止</button><button class="primary" id="send" style="margin-left:auto">送信 ↗</button></div></footer>
+<script src="panel.js"></script></html>
